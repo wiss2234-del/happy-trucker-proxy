@@ -26,6 +26,10 @@
 
 const express = require('express');
 const app = express();
+const { createMemoHandler, startDailyBackup } = require('./memo-sync');
+const memoHandler = createMemoHandler();
+app.use('/v1/memo', memoHandler);
+startDailyBackup(memoHandler.metaStore, process.env.MEMO_BACKUP_DIR);
 app.use(express.json());
 
 const OPENAI_KEY = process.env.OPENAI_API_KEY;
