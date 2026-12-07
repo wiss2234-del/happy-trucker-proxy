@@ -598,7 +598,7 @@ function createMemoHandler(options = {}) {
       const ip = req.socket?.remoteAddress || 'unknown';
 
       /* ---- auth issuance (app secret only) ---- */
-      if (method === 'POST' && route.startsWith('/auth/')) {
+      if (method === 'POST' && route.startsWith('/auth/') && route !== '/auth/recovery-code') {
         if (!authRateOk(ip)) return err(res, 429, 'rate_limited', 'Too many attempts. Try again later.');
         const body = await readJson(req);
 
